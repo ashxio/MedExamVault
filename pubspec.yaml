@@ -1,0 +1,10 @@
+name: examvault_milestone2
+description: ExamVault Milestone 2 - model, services, and tests.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.25.0
