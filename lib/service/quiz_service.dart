@@ -33,7 +33,7 @@ class QuizService {
       throw StateError('Please answer every question before submitting.');
     }
 
-    var score = 0;
+    int score = 0;
     final incorrectQuestionIds = <String>[];
 
     for (final question in quiz.questions) {
