@@ -13,8 +13,6 @@ class QuizService {
   }
 
   /// Validates submitted answers and calculates the student's result.
-  ///
-  /// The map key is questionId; the value is the selected optionId.
   QuizResult submitQuiz({
     required Quiz quiz,
     required Map<String, String> answers,

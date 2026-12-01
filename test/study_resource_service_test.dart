@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import '../lib/model/subject.dart';
 import '../lib/service/study_resource_service.dart';
 import 'test_data.dart';
