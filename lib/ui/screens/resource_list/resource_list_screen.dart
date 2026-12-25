@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../subject.dart';
-import '../../study_resource.dart';
+import '../../../model/subject.dart';
+import '../../../model/study_resource.dart';
 
 class ResourceListScreen extends StatelessWidget {
   final SubjectType subject;
