@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-
 import '../../model/subject.dart';
 import '../../model/study_resource.dart';
 

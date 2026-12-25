@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
 
+import '../../model/subject.dart';
+import '../resource_list/resource_list_screen.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -26,7 +29,6 @@ class HomeScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 24),
-
           const Text(
             'Choose a Subject',
             style: TextStyle(
@@ -39,16 +41,19 @@ class HomeScreen extends StatelessWidget {
           _buildSubjectCard(
             context,
             'Mathematics',
+            SubjectType.math,
             Icons.calculate_outlined,
           ),
           _buildSubjectCard(
             context,
             'Biology',
+            SubjectType.biology,
             Icons.biotech_outlined,
           ),
           _buildSubjectCard(
             context,
             'Chemistry',
+            SubjectType.chemistry,
             Icons.science_outlined,
           ),
 
@@ -76,7 +81,8 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildSubjectCard(
     BuildContext context,
-    String subject,
+    String title,
+    SubjectType subject,
     IconData icon,
   ) {
     return Card(
@@ -88,13 +94,18 @@ class HomeScreen extends StatelessWidget {
           size: 30,
         ),
         title: Text(
-          subject,
+          title,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
         onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('$subject selected')),
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ResourceListScreen(
+                subject: subject,
+              ),
+            ),
           );
         },
       ),
