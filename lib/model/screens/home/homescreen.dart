@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../model/subject.dart';
+import '../../subject.dart';
 import '../resource_list/resource_list_screen.dart';
 
 class HomeScreen extends StatelessWidget {

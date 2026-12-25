@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
 
-import 'theme/app_theme.dart';
-import 'screens/home/homescreen.dart';
+import 'ui/app_theme.dart';
+import 'model/screens/home/homescreen.dart';
 
 void main() {
   runApp(const ExamVaultApp());
