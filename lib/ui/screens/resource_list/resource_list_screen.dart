@@ -1,104 +1,66 @@
 import 'package:flutter/material.dart';
-import '../../../model/subject.dart';
+
 import '../../../model/study_resource.dart';
+import '../../../model/subject.dart';
+import '../../../service/study_resource_service.dart';
+import '../../widgets/app_header.dart';
+import '../../widgets/resource_card.dart';
+import 'resource_category_list_screen.dart';
 
 class ResourceListScreen extends StatelessWidget {
   final SubjectType subject;
+  final StudyResourceService resourceService;
 
   const ResourceListScreen({
     super.key,
     required this.subject,
+    required this.resourceService,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_getSubjectName()),
-      ),
+      appBar: AppHeader(title: subject.name),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Study Resources',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
+          Text(
+            'Available resource categories',
+            style: Theme.of(context).textTheme.titleMedium,
           ),
-          const SizedBox(height: 8),
-          const Text('Choose a resource category to get started.'),
           const SizedBox(height: 20),
-
-          _buildCategoryCard(
-            context,
-            ResourceType.pastExamPaper,
-            'Past Examination Papers',
-            'Review previous medical entrance examinations.',
-            Icons.description_outlined,
+          ResourceCard(
+            title: 'Past Examination Papers',
+            description: 'Browse previous exam papers',
+            icon: Icons.description_outlined,
+            onTap: () => _openCategory(context, ResourceType.pastExamPaper),
           ),
-
-          _buildCategoryCard(
-            context,
-            ResourceType.practicePaper,
-            'Practice Papers',
-            'Test your knowledge with practice questions.',
-            Icons.assignment_outlined,
+          ResourceCard(
+            title: 'Practice Papers',
+            description: 'Browse practice papers',
+            icon: Icons.assignment_outlined,
+            onTap: () => _openCategory(context, ResourceType.practicePaper),
           ),
-
-          _buildCategoryCard(
-            context,
-            ResourceType.textbook,
-            'Textbooks',
-            'Read your study materials and textbooks.',
-            Icons.menu_book_outlined,
+          ResourceCard(
+            title: 'Textbooks',
+            description: 'Locally stored study materials',
+            icon: Icons.menu_book_outlined,
+            onTap: () => _openCategory(context, ResourceType.textbook),
           ),
         ],
       ),
     );
   }
 
-  String _getSubjectName() {
-    switch (subject) {
-      case SubjectType.math:
-        return 'Mathematics';
-      case SubjectType.biology:
-        return 'Biology';
-      case SubjectType.chemistry:
-        return 'Chemistry';
-    }
-  }
-
-  Widget _buildCategoryCard(
-    BuildContext context,
-    ResourceType type,
-    String title,
-    String description,
-    IconData icon,
-  ) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
-        leading: Icon(
-          icon,
-          size: 32,
-          color: Theme.of(context).colorScheme.primary,
+  void _openCategory(BuildContext context, ResourceType type) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ResourceCategoryListScreen(
+          subject: subject,
+          resourceType: type,
+          resourceService: resourceService,
         ),
-        title: Text(
-          title,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text(description),
-        ),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('$title selected')),
-          );
-        },
       ),
     );
   }

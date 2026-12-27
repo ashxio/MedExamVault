@@ -1,0 +1,61 @@
+{
+  "quizId": "mathematics-paper-2024-quiz",
+  "title": "Mathematics Quiz",
+  "questions": [
+    {
+      "questionId": "mathematics-2024-q1",
+      "questionText": "Which expression is the factorised form of 2x + 4?",
+      "options": [
+        {"optionId": "A", "optionText": "2x + 4"},
+        {"optionId": "B", "optionText": "2(x + 2)"},
+        {"optionId": "C", "optionText": "x + 4"},
+        {"optionId": "D", "optionText": "2x - 4"}
+      ],
+      "correctOptionId": "B"
+    },
+    {
+      "questionId": "mathematics-2024-q2",
+      "questionText": "What is 3 multiplied by 4?",
+      "options": [
+        {"optionId": "A", "optionText": "12"},
+        {"optionId": "B", "optionText": "7"},
+        {"optionId": "C", "optionText": "14"},
+        {"optionId": "D", "optionText": "16"}
+      ],
+      "correctOptionId": "A"
+    },
+    {
+      "questionId": "mathematics-2024-q3",
+      "questionText": "What is the square root of 25?",
+      "options": [
+        {"optionId": "A", "optionText": "3"},
+        {"optionId": "B", "optionText": "4"},
+        {"optionId": "C", "optionText": "5"},
+        {"optionId": "D", "optionText": "6"}
+      ],
+      "correctOptionId": "C"
+    },
+    {
+      "questionId": "mathematics-2024-q4",
+      "questionText": "Simplify x + 2x.",
+      "options": [
+        {"optionId": "A", "optionText": "x²"},
+        {"optionId": "B", "optionText": "2x"},
+        {"optionId": "C", "optionText": "4x"},
+        {"optionId": "D", "optionText": "3x"}
+      ],
+      "correctOptionId": "D"
+    },
+    {
+      "questionId": "mathematics-2024-q5",
+      "questionText": "What is 2³?",
+      "options": [
+        {"optionId": "A", "optionText": "6"},
+        {"optionId": "B", "optionText": "8"},
+        {"optionId": "C", "optionText": "9"},
+        {"optionId": "D", "optionText": "10"}
+      ],
+      "correctOptionId": "B"
+    }
+  ]
+}

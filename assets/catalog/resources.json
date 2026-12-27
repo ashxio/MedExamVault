@@ -1,0 +1,53 @@
+{
+  "subjects": [
+    {
+      "type": "mathematics",
+      "resources": [
+        {
+          "resourceId": "mathematics-past-2024",
+          "title": "Mathematics Paper 2024",
+          "type": "pastExamPaper",
+          "filePath": "assets/pdfs/mock_resource.pdf",
+          "answerKeyPath": "assets/pdfs/mock_resource.pdf",
+          "quizPath": "assets/quizzes/mathematics/past_papers/mathematics-past-2024.json"
+        },
+        {
+          "resourceId": "mathematics-past-2023",
+          "title": "Mathematics Paper 2023",
+          "type": "pastExamPaper",
+          "filePath": "assets/pdfs/mock_resource.pdf",
+          "answerKeyPath": "assets/pdfs/mock_resource.pdf"
+        },
+        {
+          "resourceId": "mathematics-practice-01",
+          "title": "Practice Paper 01",
+          "type": "practicePaper",
+          "filePath": "assets/pdfs/mock_resource.pdf",
+          "answerKeyPath": "assets/pdfs/mock_resource.pdf"
+        },
+        {
+          "resourceId": "mathematics-textbook-01",
+          "title": "Mathematics Textbook",
+          "type": "textbook",
+          "filePath": "assets/pdfs/mock_resource.pdf"
+        }
+      ]
+    },
+    {
+      "type": "biology",
+      "resources": [
+        {
+          "resourceId": "biology-past-2024",
+          "title": "Biology Paper 2024",
+          "type": "pastExamPaper",
+          "filePath": "assets/pdfs/mock_resource.pdf",
+          "answerKeyPath": "assets/pdfs/mock_resource.pdf"
+        }
+      ]
+    },
+    {
+      "type": "chemistry",
+      "resources": []
+    }
+  ]
+}

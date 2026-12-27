@@ -36,21 +36,21 @@ List<Subject> sampleSubjects() {
 
   return [
     Subject(
-      type: SubjectType.math,
+      type: SubjectType.mathematics,
       resources: [
         StudyResource(
-          resourceId: 'math-paper-2024',
+          resourceId: 'mathematics-paper-2024',
           title: 'Mathematics Past Paper 2024',
           type: ResourceType.pastExamPaper,
-          filePath: 'assets/pdfs/math/past_paper_2024.pdf',
-          answerKeyPath: 'assets/pdfs/math/answer_key_2024.pdf',
+          filePath: 'assets/pdfs/mathematics/past_paper_2024.pdf',
+          answerKeyPath: 'assets/pdfs/mathematics/answer_key_2024.pdf',
           quiz: quiz,
         ),
         StudyResource(
-          resourceId: 'math-book',
+          resourceId: 'mathematics-book',
           title: 'Grade 12 Mathematics Textbook',
           type: ResourceType.textbook,
-          filePath: 'assets/pdfs/math/textbook.pdf',
+          filePath: 'assets/pdfs/mathematics/textbook.pdf',
         ),
       ],
     ),

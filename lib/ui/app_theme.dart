@@ -1,10 +1,9 @@
-
 import 'package:flutter/material.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF176B67),
+      seedColor: const Color(0xFF259C96),
       brightness: Brightness.light,
     );
 
@@ -34,6 +33,12 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
+      ),
+
+      dividerTheme: DividerThemeData(
+        color: Color(0xFFA7A8AF),
+        thickness: 1,
+        space: 1,
       ),
 
       // Button styling

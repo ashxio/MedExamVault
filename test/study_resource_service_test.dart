@@ -21,10 +21,10 @@ void main() {
     });
 
     test('returns resources for an existing subject', () {
-      final resources = service.getResourcesBySubject(SubjectType.math);
+      final resources = service.getResourcesBySubject(SubjectType.mathematics);
 
       expect(resources.length, 2);
-      expect(resources.first.resourceId, 'math-paper-2024');
+      expect(resources.first.resourceId, 'mathematics-paper-2024');
     });
 
     test('returns an empty list when a subject has no resources', () {
@@ -45,7 +45,7 @@ void main() {
     });
 
     test('finds a resource by its ID', () {
-      final resource = service.getResourceById('math-book');
+      final resource = service.getResourceById('mathematics-book');
       expect(resource.title, 'Grade 12 Mathematics Textbook');
     });
 

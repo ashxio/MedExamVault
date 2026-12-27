@@ -1,9 +1,22 @@
 import 'study_resource.dart';
 
 enum SubjectType {
-  math,
+  mathematics,
   biology,
   chemistry,
+}
+
+extension SubjectTypeDisplayName on SubjectType {
+  String get displayName {
+    switch (this) {
+      case SubjectType.mathematics:
+        return 'Mathematics';
+      case SubjectType.biology:
+        return 'Biology';
+      case SubjectType.chemistry:
+        return 'Chemistry';
+    }
+  }
 }
 
 class Subject {
@@ -14,15 +27,6 @@ class Subject {
     required this.type,
     required List<StudyResource> resources,
   }) : resources = List.unmodifiable(resources);
-  
-  String get name {
-    switch (type) {
-      case SubjectType.math:
-        return 'Mathematics';
-      case SubjectType.biology:
-        return 'Biology';
-      case SubjectType.chemistry:
-        return 'Chemistry';
-    }
-  }
+
+  String get name => type.displayName;
 }

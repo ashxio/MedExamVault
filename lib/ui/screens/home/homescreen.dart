@@ -1,114 +1,131 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../model/subject.dart';
+import '../../../service/study_note_service.dart';
+import '../../../service/study_resource_service.dart';
+import '../../widgets/app_button.dart';
+import '../../widgets/app_header.dart';
+import '../../widgets/empty_state_widget.dart';
+import '../../widgets/resource_card.dart';
+import '../notes/my_notes_screen.dart';
 import '../resource_list/resource_list_screen.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  final StudyResourceService resourceService;
+  final StudyNoteService noteService;
+
+  const HomeScreen({
+    super.key,
+    required this.resourceService,
+    required this.noteService,
+  });
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late List<Subject> _subjects;
+
+  @override
+  void initState() {
+    super.initState();
+    _subjects = widget.resourceService.getAvailableSubjects();
+  }
+
+  void _refreshSubjects() {
+    setState(() {
+      _subjects = widget.resourceService.getAvailableSubjects();
+    });
+  }
+
+  void _openSubject(BuildContext context, SubjectType subject) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ResourceListScreen(
+          subject: subject,
+          resourceService: widget.resourceService,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final hasSubjects = _subjects.isNotEmpty;
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('ExamVault'),
-      ),
+      appBar: const AppHeader(title: 'ExamVault'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Welcome to ExamVault!',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
+          Text(
+            'Medical Exam Preparation',
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Your medical entrance exam preparation library.',
+            hasSubjects
+                ? 'Choose a subject to get started.'
+                : 'There are currently no medical study subjects to display.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 24),
-          const Text(
-            'Choose a Subject',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
+          if (hasSubjects) ...[
+            for (final subject in _subjects)
+              ResourceCard(
+                title: subject.name,
+                description: 'Browse study materials',
+                icon: _iconForSubject(subject.type),
+                onTap: () => _openSubject(context, subject.type),
+              ),
+          ] else ...[
+            const EmptyStateWidget(
+              title: 'No subjects available.',
+              message:
+                  'There are currently no medical study subjects to display.',
+              icon: Icons.folder_open_outlined,
             ),
-          ),
-          const SizedBox(height: 12),
-
-          _buildSubjectCard(
-            context,
-            'Mathematics',
-            SubjectType.math,
-            Icons.calculate_outlined,
-          ),
-          _buildSubjectCard(
-            context,
-            'Biology',
-            SubjectType.biology,
-            Icons.biotech_outlined,
-          ),
-          _buildSubjectCard(
-            context,
-            'Chemistry',
-            SubjectType.chemistry,
-            Icons.science_outlined,
-          ),
-
+            const SizedBox(height: 16),
+            AppButton(
+              label: 'Refresh Subjects',
+              onPressed: _refreshSubjects,
+            ),
+          ],
           const SizedBox(height: 24),
-
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.edit_note),
-              title: const Text('My Notes'),
-              subtitle: const Text('View and manage your study notes'),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Notes screen coming soon!'),
+          const Divider(height: 1),
+          const SizedBox(height: 16),
+          ResourceCard(
+            title: 'My Notes',
+            description: 'Personal study notes',
+            icon: Icons.edit_note,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => MyNotesScreen(
+                    noteService: widget.noteService,
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSubjectCard(
-    BuildContext context,
-    String title,
-    SubjectType subject,
-    IconData icon,
-  ) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: Icon(
-          icon,
-          color: Theme.of(context).colorScheme.primary,
-          size: 30,
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => ResourceListScreen(
-                subject: subject,
-              ),
-            ),
-          );
-        },
-      ),
-    );
+  IconData _iconForSubject(SubjectType type) {
+    switch (type) {
+      case SubjectType.mathematics:
+        return Icons.calculate_outlined;
+      case SubjectType.biology:
+        return Icons.biotech_outlined;
+      case SubjectType.chemistry:
+        return Icons.science_outlined;
+    }
   }
 }
