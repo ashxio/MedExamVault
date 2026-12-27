@@ -199,4 +199,4 @@ The core application is implemented and unit-tested. The repository currently in
 - SQLite-backed note CRUD operations
 - Automated tests for catalog loading, resources, quizzes, and notes
 
-The bundled catalog currently has Mathematics, Biology, and Chemistry subjects, but some categories may be empty or use placeholder/mock PDF assets until additional content is added.
+The bundled catalog currently has Mathematics, Biology, and Chemistry subjects. Some categories may be empty or use placeholder/mock PDF assets. The Biology 2024 paper and answer key intentionally point to missing assets so the resource-unavailable screen can be demonstrated.

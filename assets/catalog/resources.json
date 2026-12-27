@@ -40,8 +40,8 @@
           "resourceId": "biology-past-2024",
           "title": "Biology Paper 2024",
           "type": "pastExamPaper",
-          "filePath": "assets/pdfs/mock_resource.pdf",
-          "answerKeyPath": "assets/pdfs/mock_resource.pdf"
+          "filePath": "assets/pdfs/biology/biology-past-2024.pdf",
+          "answerKeyPath": "assets/pdfs/biology/biology-past-2024-answer-key.pdf"
         }
       ]
     },
