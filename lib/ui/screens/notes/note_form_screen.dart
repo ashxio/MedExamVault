@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sqflite/sqflite.dart';
 
 import '../../../model/study_note.dart';
 import '../../../model/subject.dart';
@@ -181,8 +180,6 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
       if (mounted) {
         Navigator.pop(context, note);
       }
-    } on DatabaseException catch (error) {
-      _showSaveError(error);
     } on StateError catch (error) {
       _showSaveError(error);
     } finally {

@@ -1,10 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart' as sqflite_ffi;
-import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart' as sqflite_web;
 
 import 'data/study_catalog_repository.dart';
 import 'model/subject.dart';
@@ -26,23 +20,8 @@ class _AppDependencies {
   });
 }
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  _configureDatabaseFactory();
+void main() {
   runApp(const ExamVaultApp());
-}
-
-void _configureDatabaseFactory() {
-  if (kIsWeb) {
-    databaseFactory = sqflite_web.databaseFactoryFfiWeb;
-    return;
-  }
-
-  if (defaultTargetPlatform == TargetPlatform.windows ||
-      defaultTargetPlatform == TargetPlatform.linux) {
-    sqflite_ffi.sqfliteFfiInit();
-    databaseFactory = sqflite_ffi.databaseFactoryFfi;
-  }
 }
 
 class ExamVaultApp extends StatefulWidget {
@@ -63,50 +42,21 @@ class _ExamVaultAppState extends State<ExamVaultApp> {
   }
 
   Future<void> _initializeApp() async {
-    StudyNoteService? noteService;
-    QuizProgressService? quizProgressService;
     try {
       final subjects = await const StudyCatalogRepository().loadSubjects();
-      final openedNoteService = await StudyNoteService.open();
-      noteService = openedNoteService;
-      final openedQuizProgressService = await QuizProgressService.open();
-      quizProgressService = openedQuizProgressService;
-      if (!mounted) {
-        await openedNoteService.close();
-        await openedQuizProgressService.close();
-        return;
-      }
+      if (!mounted) return;
       setState(() {
         _dependencies = _AppDependencies(
           subjects: subjects,
-          noteService: openedNoteService,
-          quizProgressService: openedQuizProgressService,
+          noteService: StudyNoteService(),
+          quizProgressService: QuizProgressService(),
         );
       });
     } catch (error) {
-      if (noteService != null) {
-        await noteService.close();
-      }
-      if (quizProgressService != null) {
-        await quizProgressService.close();
-      }
       if (mounted) {
         setState(() => _initializationError = error);
       }
     }
-  }
-
-  @override
-  void dispose() {
-    final noteService = _dependencies?.noteService;
-    if (noteService != null) {
-      unawaited(noteService.close());
-    }
-    final quizProgressService = _dependencies?.quizProgressService;
-    if (quizProgressService != null) {
-      unawaited(quizProgressService.close());
-    }
-    super.dispose();
   }
 
   @override

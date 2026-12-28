@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sqflite/sqflite.dart';
 
 import '../../../model/study_note.dart';
 import '../../../model/subject.dart';
@@ -123,8 +122,6 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
       if (mounted) {
         Navigator.pop<void>(context);
       }
-    } on DatabaseException catch (error) {
-      _showDeleteError(error);
     } on StateError catch (error) {
       _showDeleteError(error);
     }
