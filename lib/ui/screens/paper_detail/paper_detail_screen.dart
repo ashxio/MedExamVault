@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../service/quiz_progress_service.dart';
 import '../../../model/study_resource.dart';
+import '../../../service/quiz_progress_service.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_header.dart';
 import '../../widgets/empty_state_widget.dart';
@@ -34,40 +34,18 @@ class _PaperDetailScreenState extends State<PaperDetailScreen> {
   @override
   void initState() {
     super.initState();
-    _loadQuizCompletion();
-  }
-
-  Future<void> _loadQuizCompletion() async {
     final quiz = resource.quiz;
-    if (quiz == null) {
-      return;
-    }
-
-    try {
-      final completed =
-          await widget.quizProgressService.isQuizCompleted(quiz.quizId);
-      if (mounted) {
-        setState(() => _quizCompleted = completed);
-      }
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not load quiz progress: $error')),
-        );
-      }
+    if (quiz != null) {
+      _quizCompleted = widget.quizProgressService.isQuizCompleted(quiz.quizId);
     }
   }
 
-  Future<void> _markQuizCompleted() async {
+  void _markQuizCompleted() {
     final quiz = resource.quiz;
-    if (quiz == null) {
-      return;
+    if (quiz != null) {
+      widget.quizProgressService.markQuizCompleted(quiz.quizId);
     }
-
-    await widget.quizProgressService.markQuizCompleted(quiz.quizId);
-    if (mounted) {
-      setState(() => _quizCompleted = true);
-    }
+    setState(() => _quizCompleted = true);
   }
 
   String get resourceTypeLabel {

@@ -11,7 +11,7 @@ import 'quiz_result_screen.dart';
 class QuizScreen extends StatefulWidget {
   final Quiz quiz;
   final VoidCallback onBackToPaper;
-  final Future<void> Function() onQuizCompleted;
+  final VoidCallback onQuizCompleted;
 
   const QuizScreen({
     super.key,
@@ -144,7 +144,7 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-  Future<void> _submitAnswers() async {
+  void _submitAnswers() {
     final hasUnansweredQuestion = widget.quiz.questions.any(
       (question) => !_answers.containsKey(question.questionId),
     );
@@ -166,15 +166,7 @@ class _QuizScreenState extends State<QuizScreen> {
       quiz: widget.quiz,
       answers: _answers,
     );
-    try {
-      await widget.onQuizCompleted();
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not save quiz completion: $error')),
-        );
-      }
-    }
+    widget.onQuizCompleted();
 
     if (!mounted) {
       return;
