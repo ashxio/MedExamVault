@@ -91,6 +91,49 @@ class _MyNotesScreenState extends State<MyNotesScreen> {
     }
   }
 
+  Future<bool> _confirmDelete(StudyNote note) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete this note?'),
+        content: Text('Delete "${note.title}"? This cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    return shouldDelete == true;
+  }
+
+  Future<void> _deleteNote(StudyNote note) async {
+    try {
+      await widget.noteService.deleteNote(note.id);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _notes.removeWhere((item) => item.id == note.id);
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Deleted "${note.title}"')),
+      );
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not delete note: $error')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final totalStudyHours = _notes.fold<int>(
@@ -128,12 +171,41 @@ class _MyNotesScreenState extends State<MyNotesScreen> {
         ),
         const SizedBox(height: 16),
         for (final note in _notes)
-          NoteCard(
-            title: note.title,
-            subject: note.subject.displayName,
-            preview: _preview(note.content),
-            durationInHours: note.studyDurationHours,
-            onTap: () => _openNote(note),
+          Dismissible(
+            key: ValueKey<String>(note.id),
+            direction: DismissDirection.endToStart,
+            confirmDismiss: (_) => _confirmDelete(note),
+            onDismissed: (_) => _deleteNote(note),
+            background: Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              alignment: Alignment.centerRight,
+              padding: const EdgeInsets.only(right: 20),
+              decoration: BoxDecoration(
+                color: Colors.red,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Delete',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Icon(Icons.delete_outline, color: Colors.white),
+                ],
+              ),
+            ),
+            child: NoteCard(
+              title: note.title,
+              subject: note.subject.displayName,
+              preview: _preview(note.content),
+              durationInHours: note.studyDurationHours,
+              onTap: () => _openNote(note),
+            ),
           ),
         const SizedBox(height: 8),
         AppButton(
