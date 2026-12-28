@@ -8,6 +8,7 @@ import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart' as sqflite_web;
 
 import 'data/study_catalog_repository.dart';
 import 'model/subject.dart';
+import 'service/quiz_progress_service.dart';
 import 'service/study_note_service.dart';
 import 'service/study_resource_service.dart';
 import 'ui/app_theme.dart';
@@ -16,10 +17,12 @@ import 'ui/screens/home/homescreen.dart';
 class _AppDependencies {
   final List<Subject> subjects;
   final StudyNoteService noteService;
+  final QuizProgressService quizProgressService;
 
   const _AppDependencies({
     required this.subjects,
     required this.noteService,
+    required this.quizProgressService,
   });
 }
 
@@ -61,23 +64,31 @@ class _ExamVaultAppState extends State<ExamVaultApp> {
 
   Future<void> _initializeApp() async {
     StudyNoteService? noteService;
+    QuizProgressService? quizProgressService;
     try {
       final subjects = await const StudyCatalogRepository().loadSubjects();
       final openedNoteService = await StudyNoteService.open();
       noteService = openedNoteService;
+      final openedQuizProgressService = await QuizProgressService.open();
+      quizProgressService = openedQuizProgressService;
       if (!mounted) {
         await openedNoteService.close();
+        await openedQuizProgressService.close();
         return;
       }
       setState(() {
         _dependencies = _AppDependencies(
           subjects: subjects,
           noteService: openedNoteService,
+          quizProgressService: openedQuizProgressService,
         );
       });
     } catch (error) {
       if (noteService != null) {
         await noteService.close();
+      }
+      if (quizProgressService != null) {
+        await quizProgressService.close();
       }
       if (mounted) {
         setState(() => _initializationError = error);
@@ -90,6 +101,10 @@ class _ExamVaultAppState extends State<ExamVaultApp> {
     final noteService = _dependencies?.noteService;
     if (noteService != null) {
       unawaited(noteService.close());
+    }
+    final quizProgressService = _dependencies?.quizProgressService;
+    if (quizProgressService != null) {
+      unawaited(quizProgressService.close());
     }
     super.dispose();
   }
@@ -104,6 +119,7 @@ class _ExamVaultAppState extends State<ExamVaultApp> {
             subjects: dependencies.subjects,
           ),
           noteService: dependencies.noteService,
+          quizProgressService: dependencies.quizProgressService,
         ),
       );
     }

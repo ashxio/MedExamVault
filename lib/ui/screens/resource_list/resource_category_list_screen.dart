@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../model/study_resource.dart';
 import '../../../model/subject.dart';
+import '../../../service/quiz_progress_service.dart';
 import '../../../service/study_resource_service.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_header.dart';
@@ -14,12 +15,14 @@ class ResourceCategoryListScreen extends StatelessWidget {
   final SubjectType subject;
   final ResourceType resourceType;
   final StudyResourceService resourceService;
+  final QuizProgressService quizProgressService;
 
   const ResourceCategoryListScreen({
     super.key,
     required this.subject,
     required this.resourceType,
     required this.resourceService,
+    required this.quizProgressService,
   });
 
   String get categoryTitle {
@@ -113,6 +116,7 @@ class ResourceCategoryListScreen extends StatelessWidget {
       screen = PaperDetailScreen(
         resource: resource,
         onBackToCategories: backToCategories,
+        quizProgressService: quizProgressService,
       );
     }
 

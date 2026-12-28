@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../service/quiz_progress_service.dart';
 import '../../../model/study_resource.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_header.dart';
@@ -7,15 +8,67 @@ import '../../widgets/empty_state_widget.dart';
 import '../pdf_viewer/pdf_viewer_screen.dart';
 import '../quiz/quiz_screen.dart';
 
-class PaperDetailScreen extends StatelessWidget {
+class PaperDetailScreen extends StatefulWidget {
   final StudyResource resource;
   final VoidCallback onBackToCategories;
+  final QuizProgressService quizProgressService;
 
   const PaperDetailScreen({
     super.key,
     required this.resource,
     required this.onBackToCategories,
+    required this.quizProgressService,
   });
+
+  @override
+  State<PaperDetailScreen> createState() => _PaperDetailScreenState();
+}
+
+class _PaperDetailScreenState extends State<PaperDetailScreen> {
+  bool _quizCompleted = false;
+
+  StudyResource get resource => widget.resource;
+
+  bool get _answerKeyLocked => resource.quiz != null && !_quizCompleted;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadQuizCompletion();
+  }
+
+  Future<void> _loadQuizCompletion() async {
+    final quiz = resource.quiz;
+    if (quiz == null) {
+      return;
+    }
+
+    try {
+      final completed =
+          await widget.quizProgressService.isQuizCompleted(quiz.quizId);
+      if (mounted) {
+        setState(() => _quizCompleted = completed);
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not load quiz progress: $error')),
+        );
+      }
+    }
+  }
+
+  Future<void> _markQuizCompleted() async {
+    final quiz = resource.quiz;
+    if (quiz == null) {
+      return;
+    }
+
+    await widget.quizProgressService.markQuizCompleted(quiz.quizId);
+    if (mounted) {
+      setState(() => _quizCompleted = true);
+    }
+  }
 
   String get resourceTypeLabel {
     switch (resource.type) {
@@ -82,12 +135,27 @@ class PaperDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           AppButton(
-            label: 'View Answer Key',
-            onPressed: () => _openPdf(
-              context,
-              assetPath: resource.answerKeyPath!,
-              typeLabel: 'Answer Key',
-            ),
+            label: _answerKeyLocked ? 'Answer Key Locked' : 'View Answer Key',
+            icon: _answerKeyLocked
+                ? Icons.lock_outline
+                : Icons.lock_open_outlined,
+            backgroundColor: _answerKeyLocked ? Colors.grey.shade400 : null,
+            foregroundColor: _answerKeyLocked ? Colors.grey.shade700 : null,
+            onPressed: _answerKeyLocked
+                ? () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Complete the quiz to unlock the answer key.',
+                        ),
+                      ),
+                    );
+                  }
+                : () => _openPdf(
+                      context,
+                      assetPath: resource.answerKeyPath!,
+                      typeLabel: 'Answer Key',
+                    ),
           ),
           const SizedBox(height: 24),
           const Divider(height: 1),
@@ -139,6 +207,7 @@ class PaperDetailScreen extends StatelessWidget {
         builder: (_) => QuizScreen(
           quiz: quiz,
           onBackToPaper: backToPaper,
+          onQuizCompleted: _markQuizCompleted,
         ),
       ),
     );
@@ -156,7 +225,7 @@ class PaperDetailScreen extends StatelessWidget {
           resourceTitle: resource.title,
           resourceTypeLabel: typeLabel,
           assetPath: assetPath,
-          onBackToCategories: onBackToCategories,
+          onBackToCategories: widget.onBackToCategories,
         ),
       ),
     );

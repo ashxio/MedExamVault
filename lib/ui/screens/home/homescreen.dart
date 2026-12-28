@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../model/subject.dart';
+import '../../../service/quiz_progress_service.dart';
 import '../../../service/study_note_service.dart';
 import '../../../service/study_resource_service.dart';
 import '../../widgets/app_button.dart';
@@ -13,11 +14,13 @@ import '../resource_list/resource_list_screen.dart';
 class HomeScreen extends StatefulWidget {
   final StudyResourceService resourceService;
   final StudyNoteService noteService;
+  final QuizProgressService quizProgressService;
 
   const HomeScreen({
     super.key,
     required this.resourceService,
     required this.noteService,
+    required this.quizProgressService,
   });
 
   @override
@@ -46,6 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context) => ResourceListScreen(
           subject: subject,
           resourceService: widget.resourceService,
+          quizProgressService: widget.quizProgressService,
         ),
       ),
     );
