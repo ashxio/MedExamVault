@@ -1,15 +1,14 @@
 # ExamVault
 
-ExamVault is a Flutter application for organizing medical entrance examination study materials. It allows students to browse subject resources, view bundled PDFs, take MCQ quizzes, and save personal study notes locally.
+ExamVault is a Flutter application for organizing medical entrance examination study materials. It allows students to browse subject resources, view bundled PDFs, take MCQ quizzes, and create personal study notes.
 
 ## Features
 
 - Browse Mathematics, Biology, and Chemistry resources.
 - Open past examination papers, practice papers, and textbooks in a PDF viewer.
-- View answer-key PDFs for supported papers.
+- Unlock answer-key PDFs after completing an attached quiz; papers without a quiz keep the answer key available.
 - Complete JSON-backed multiple-choice quizzes and view quiz results.
 - Create, view, update, and delete personal study notes.
-- Store notes locally with SQLite across app restarts.
 - Track the combined study duration of saved notes.
 - Handle missing resources, unavailable quizzes, and empty subject categories.
 
@@ -17,7 +16,6 @@ ExamVault is a Flutter application for organizing medical entrance examination s
 
 - Flutter and Dart
 - Material 3
-- SQLite through `sqflite`
 - PDF viewing through `pdfx`
 - JSON Flutter assets for the resource catalog and quizzes
 
@@ -37,6 +35,7 @@ lib/
 │   └── subject.dart
 ├── service/
 │   ├── quiz_service.dart
+│   ├── quiz_progress_service.dart
 │   ├── study_note_service.dart
 │   └── study_resource_service.dart
 ├── ui/
@@ -53,6 +52,7 @@ assets/
 
 test/
 ├── quiz_service_test.dart
+├── quiz_progress_service_test.dart
 ├── study_catalog_repository_test.dart
 ├── study_note_service_test.dart
 ├── study_resource_service_test.dart
@@ -65,7 +65,7 @@ The app uses separate model, data, service, and UI layers:
 
 - **Models** represent subjects, resources, questions, quizzes, quiz results, and notes.
 - **Data repository** loads subjects and linked quiz data from bundled JSON assets.
-- **Services** provide resource lookup, quiz validation and scoring, and SQLite note operations.
+- **Services** provide resource lookup, quiz validation and scoring, and in-memory notes and quiz-completion tracking.
 - **UI screens** provide navigation and display for subjects, PDFs, quizzes, and notes.
 - **State management** uses Flutter `StatefulWidget`, `setState`, constructor dependency injection, callbacks, and `Navigator`. No state-management package is used.
 
@@ -185,9 +185,7 @@ Place PDF files inside `assets/pdfs/` or a new asset subdirectory. Add the direc
 
 ## Data Storage
 
-Personal notes are saved in a local SQLite database named `exam_vault_notes.db`. The database stores note title, subject, content, study duration, creation time, and update time.
-
-Database setup is handled by `StudyNoteService`. It creates the table on first use and upgrades existing databases when the study-duration column is introduced.
+Notes and quiz-completion status are held in memory only, so they reset when the app restarts. Quiz completion stays available while navigating between screens during the current app run. Resources without a quiz show the answer key normally.
 
 ## Current Project Status
 
@@ -195,8 +193,8 @@ The core application is implemented and unit-tested. The repository currently in
 
 - A working Flutter catalog and navigation flow
 - PDF viewing for papers, answer keys, and textbooks
-- MCQ quiz loading, submission, and result calculation
-- SQLite-backed note CRUD operations
+- MCQ quiz loading, submission, result calculation, and answer-key unlocking
+- In-memory note CRUD operations
 - Automated tests for catalog loading, resources, quizzes, and notes
 
 The bundled catalog currently has Mathematics, Biology, and Chemistry subjects. Some categories may be empty or use placeholder/mock PDF assets. The Biology 2024 paper and answer key intentionally point to missing assets so the resource-unavailable screen can be demonstrated.
